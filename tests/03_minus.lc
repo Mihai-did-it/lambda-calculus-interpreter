@@ -29,12 +29,37 @@ let SND   = \p     -> p FALSE
 --------------------------------------------------------------------------------
 -- do not modify text BEFORE this line
 --------------------------------------------------------------------------------
+let SKIP1 = \n x -> PAIR TRUE ((FST x) (n (SND x)) (SND x))
 
-let SKIP1 = undefined       -- (a)
-let DECR  = undefined       -- (b)
-let SUB   = undefined       -- (c)
-let ISZ   = undefined       -- (d)
-let EQL   = undefined       -- (e)
+
+
+---decrement n by one
+
+let DECR = \n -> FST (n (\x -> PAIR (SND x) (INCR (SND x))) (PAIR ZERO ZERO))
+
+
+---DECR applied m times to the n
+-- pairs to track
+---FST to get the predecessor pair
+let SUB = \n x -> x DECR n
+
+
+---check for 0
+--depending on how many times the function
+---gegts applied, if 0 its true otherwise false
+let ISZ = \n -> n (\x -> FALSE) TRUE
+
+
+
+
+-- Checking equality witout usiing SUB
+--- decrement m n times and vice versa
+--if both are zero, then n and m are equal
+---GOOD
+let EQL = \n y -> AND (ISZ (n (\x -> DECR x) y)) (ISZ (y (\x -> DECR x) n))
+
+
+
 
 --------------------------------------------------------------------------------
 -- do not modify text AFTER this line
