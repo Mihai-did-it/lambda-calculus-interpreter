@@ -1,3 +1,15 @@
-[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=16413726)
+# Lambda Calculus Interpreter
 
-See wiki for instructions: https://github.com/UCSC-CSE-114A/00-lambda/wiki/README
+A lightweight Haskell project that parses and evaluates lambda calculus expressions.  
+Implements basic syntax, substitution, and β-reduction using the `Elsa` library.
+
+## Features
+- Parse and evaluate lambda expressions
+- Perform β-reduction
+- Handle variable binding and substitution
+- Simple command-line interface
+
+## Build & Run
+```bash
+stack build
+stack run
